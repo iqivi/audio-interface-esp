@@ -1,0 +1,37 @@
+# ===========================================================
+# audio-interface-esp - .gitignore
+# Projekt: EspAudioRust/esp-audio (ESP32-S3, Rust + esp-idf-svc)
+# ===========================================================
+
+# --- Rust / Cargo: katalog wyjsciowy kompilacji ---
+**/target/
+
+# --- ESP-IDF toolchain/SDK pobierany przez embuild (ok. 4.6 GB) ---
+**/.embuild/
+
+# --- ESP-IDF build (idf.py / CMake) i zaleznosci komponentow ---
+**/build/
+**/managed_components/
+**/dependencies.lock
+
+# --- Konfiguracja wygenerowana przez menuconfig ---
+# UWAGA: sdkconfig.defaults NIE jest ignorowany - to plik zrodlowy projektu
+**/sdkconfig
+**/sdkconfig.old
+
+# --- Artefakty binarne i logi ---
+*.bin
+*.elf
+*.map
+*.log
+
+# --- Edytory / IDE / system ---
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# --- Kopie zapasowe rustfmt ---
+*.rs.bk
